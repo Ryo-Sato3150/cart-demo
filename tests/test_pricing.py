@@ -1,3 +1,4 @@
+import os
 """pricing モジュールのテスト。
 
 src/cart/pricing.py の全関数について、正常系・異常系・境界値を網羅する。
