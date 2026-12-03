@@ -58,7 +58,7 @@ gh repo create cart-demo --private --source=. --remote=origin --push
 2. 手順①（`01_copilot_local_test_gen.md`）で生成したテストを `tests/` に追加・コミット。
 
    ```bash
-   git add -A
+   git add tests/        # -A だと関係ないファイルまで PR に入るので tests/ だけ
    git commit -m "test: pricing の正常系/異常系/境界値を追加"
    git push -u origin add-tests
    ```

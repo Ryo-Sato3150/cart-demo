@@ -26,3 +26,8 @@ coverage.xml
 .idea/
 .DS_Store
 Thumbs.db
+
+# ===== 発表資料（デモPRに混ざらないようにする） =====
+# Office が開いている間に作るロックファイル
+~$*
+*.pptx

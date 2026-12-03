@@ -15,7 +15,8 @@
 ├── pyproject.toml                # 依存・pytest・ruff・coverage 設定
 └── docs/
     ├── 01_copilot_local_test_gen.md   # 手元 Copilot でのテスト生成手順
-    └── 02_copilot_coding_agent.md     # GitHub Copilot coding agent での PR 自動生成手順
+    ├── 02_copilot_coding_agent.md     # GitHub Copilot coding agent での PR 自動生成手順
+    └── 03_demo_script.md              # 発表当日のデモ台本（進行・トラブル時の対応）
 ```
 
 ## セットアップ
