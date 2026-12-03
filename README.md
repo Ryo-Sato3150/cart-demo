@@ -48,8 +48,9 @@ ruff check .
    正常系・異常系・境界値のテストを生成（手元の VS Code Copilot Chat）。
 3. **PR を作る** — ブランチを切ってテストを追加し、GitHub へ push → Pull Request 作成。
 4. **CI が自動で回る** — PR 上で `ruff` と `pytest` が走り、結果が緑になる様子を見せる。
-5. **（応用）Copilot coding agent** — `docs/02_copilot_coding_agent.md` の手順で、
-   GitHub 上の Issue を Copilot にアサイン → テスト追加 PR が**自動生成**される様子を見せる。
+5. **（応用）Copilot coding agent** — 発表ではスライドで説明のみ（実演なし）。
+   GitHub 上の Issue を Copilot にアサイン → テスト追加 PR が**自動生成**される流れを紹介する。
+   試す場合の手順は `docs/02_copilot_coding_agent.md` を参照。
 
 ## CI について
 

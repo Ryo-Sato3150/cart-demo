@@ -1,6 +1,7 @@
-# 手順③：発表デモ台本（約10分）
+# 手順③：発表デモ台本（約9分）
 
 スライド（ステップ1〜5）に沿った当日の進行台本です。
+実演するのはステップ1〜4。ステップ5（coding agent）はスライドでの説明のみ。
 操作の詳細は `01_copilot_local_test_gen.md` / `02_copilot_coding_agent.md` を参照。
 
 | 時間 | ステップ | 対応スライド | 見せるもの |
@@ -9,7 +10,7 @@
 | 3分 | 2. Copilot でテスト生成 | 6 | `/tests` で一括生成 → カバレッジ 100% 近く |
 | 1.5分 | 3. PR 作成 | 7 | ブランチ → コミット → push → PR |
 | 2分 | 4. CI 自動実行 | 4・7 | PR の Checks が緑になる / Summary のカバレッジ |
-| 2分 | 5. （応用）coding agent | 8 | Issue から自動生成された PR |
+| 1分 | 5. （応用）coding agent | 8 | スライドで説明のみ（実演なし） |
 | 0.5分 | まとめ | 9 | — |
 
 ---
@@ -18,7 +19,6 @@
 
 - [ ] `main` に push 済みで、CI が一度緑になっている（pip キャッシュで本番の CI 待ちが短くなる）
 - [ ] バックアップブランチ `demo/backup-tests` がある（下記「トラブル時」参照）
-- [ ] ステップ5用の Issue を**前日に** Copilot にアサインし、ドラフト PR ができている
 - [ ] `gh auth status` が OK
 - [ ] VS Code に `pricing.py` / `test_pricing.py` / ターミナルを開き、フォントを拡大
 - [ ] `main` の `tests/test_pricing.py` が最小サンプル（4テスト）に戻っている
@@ -96,18 +96,19 @@ git commit -am "chore: わざと Lint エラー" && git push
 # → ruff で赤 → 行を消して再 push → 緑
 ```
 
-## ステップ5（応用）：Copilot coding agent（2分）
+## ステップ5（応用）：Copilot coding agent（1分・スライドのみ）
 
-1. 前日作成の Issue「pricing.py のテストカバレッジを上げる」を見せる
-   （本文は `02_copilot_coding_agent.md` の例）。Assignees が Copilot。
-2. 自動作成された PR を開き、Copilot の説明・差分・緑の Checks を見せる。
-3. その場でコメント:
+実演はせず、スライド8に沿って説明する。
 
-   ```
-   @copilot calculate_subtotal の数量0のケースも追加して
-   ```
+1. **Issue に Copilot をアサイン** — 作業内容（例: 「pricing.py のテストカバレッジを上げる」）を
+   Issue に書き、Assignees で Copilot を選ぶだけ。
+2. **ドラフト PR が自動作成** — しばらくすると、テストを追加した PR が届く。
+3. **CI の結果を見てレビュー・マージ** — ステップ4と同じ CI が PR で自動で回る。
+   追加の依頼は PR に `@copilot ...` とコメントすればよい。
 
-   作業が始まるところまで見せて、まとめへ。
+> 💬「今日手元でやったテスト生成から PR 作成までを、Issue を書くだけで任せられます」
+
+試したい人向けの手順は `02_copilot_coding_agent.md` のパート3を案内する。
 
 ## まとめ（30秒）
 
@@ -127,9 +128,6 @@ pytest --cov=cart --cov-report=term-missing
 
 **CI が遅い**
 事前に緑になった過去の Actions 実行画面を別タブで開いておき、そちらを見せる。
-
-**coding agent の PR ができていない**
-Issue をアサインした画面だけ見せ、スライド8で流れを説明する。
 
 ---
 
